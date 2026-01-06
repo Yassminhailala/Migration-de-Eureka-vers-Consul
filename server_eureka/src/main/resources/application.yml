@@ -1,0 +1,29 @@
+# Configuration du serveur Eureka
+server:
+  port: 8761
+
+# Configuration Eureka Server
+eureka:
+  client:
+    # Désactiver l'enregistrement automatique auprès d'un autre serveur Eureka
+    register-with-eureka: false
+    # Désactiver la récupération du registre depuis d'autres serveurs
+    fetch-registry: false
+  instance:
+    hostname: localhost
+  server:
+    enable-self-preservation: false
+    eviction-interval-timer-in-ms: 5000
+
+# Configuration des logs
+logging:
+  level:
+    # Réduire les logs verbeux d'Eureka
+    com.netflix.eureka: WARN
+    com.netflix.discovery: WARN
+    org.springframework.cloud.netflix.eureka: INFO
+
+# Configuration Spring
+spring:
+  application:
+    name: eureka-discovery-server

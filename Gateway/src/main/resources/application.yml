@@ -1,0 +1,48 @@
+# ===========================================
+# API GATEWAY CONFIGURATION
+# ===========================================
+
+# Network Configuration
+server:
+  # Port d'écoute du serveur
+  port: 8888
+
+# Spring Application Settings
+spring:
+  application:
+    # Nom de l'application pour la découverte de service
+    name: api-gateway-service
+  
+  # Configuration Cloud
+  cloud:
+    consul:
+      # Coordonnées du serveur Consul
+      host: 127.0.0.1
+      port: 8500
+      
+      # Découverte de service
+      discovery:
+        # Identification du service dans Consul
+        service-name: ${spring.application.name}
+        
+        # Configuration des health checks
+        health-check-path: /monitoring/health
+        health-check-interval: 10s
+        
+        # Options supplémentaires
+        prefer-ip-address: true
+        instance-id: ${spring.application.name}:${random.value}
+
+# Management & Monitoring
+management:
+  endpoints:
+    web:
+      exposure:
+        # Endpoints exposés
+        include: health,info,metrics
+      base-path: /monitoring
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true

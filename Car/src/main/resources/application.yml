@@ -1,0 +1,56 @@
+# ============================================
+# CONFIGURATION DU SERVICE AUTOMOBILE
+# ============================================
+
+server:
+  # Configuration du port HTTP
+  port: 8082
+
+spring:
+  # Identification de l'application
+  application:
+    name: automobile-service
+  
+  # Configuration Consul pour la découverte de service
+  cloud:
+    consul:
+      host: 127.0.0.1
+      port: 8500
+      discovery:
+        instance-id: ${spring.application.name}:${random.value}
+        service-name: automobile-service
+        health-check-url: http://localhost:${server.port}/actuator/health
+        health-check-interval: 10s
+        prefer-ip-address: true
+  
+  # Configuration de la base de données
+  sql:
+    init:
+      platform: mysql
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: "jdbc:mysql://localhost:3306/automobile_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true"
+    username: dbadmin
+    password: admin123
+  
+  # Configuration JPA / Hibernate
+  jpa:
+    database-platform: org.hibernate.dialect.MySQL8Dialect
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+        show_sql: true
+    open-in-view: false
+
+# Actuator endpoints
+management:
+  endpoint:
+    health:
+      show-details: always
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+      base-path: /monitoring
